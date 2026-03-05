@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiaCheck - Diabetes Detection System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="DiaChecklogo1.jpeg">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i>
+            <h1>DiaCheck</h1>
+        </div>
+        
+        <div class="user-menu" id="user-menu" style="display: none;">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <div class="dropdown-menu" id="dropdown-menu">
+                <div class="dropdown-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </div>
+                <div class="dropdown-item" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content Container -->
+    <div class="container">
+        <!-- Login Page -->
+        <div id="login-page" class="page active">
+            <div class="card auth-card">
+                <div class="card-header">
+                    <h2 class="white-title">Welcome to DiaCheck</h2>
+                </div>
+                <div class="card-body">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" placeholder="Enter your username" required>
+                            <div class="error-message" id="login-username-error">Username is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="Enter your password" required>
+                            <div class="error-message" id="login-password-error">Password is required</div>
+                        </div>
+                        <button type="submit" class="btn">Login</button>
+                    </form>
+                    
+                    <div class="toggle-form">
+                        <p>New user? <a id="show-signup">Create an account</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Signup Page -->
+        <div id="signup-page" class="page">
+            <div class="card auth-card">
+                <div class="card-header">
+                    <h2 class="white-title">Create Your Account</h2>
+                </div>
+                <div class="card-body">
+                    <form id="signup-form">
+                        <div class="form-group">
+                            <label for="signup-username">Username</label>
+                            <input type="text" id="signup-username" placeholder="Enter your username" required>
+                            <div class="error-message" id="signup-username-error">Username must be at least 4 characters</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-phone">Phone Number</label>
+                            <input type="tel" id="signup-phone" placeholder="Enter your phone number" required>
+                            <div class="error-message" id="signup-phone-error">Valid phone number is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" placeholder="Create a password" required>
+                            <div class="error-message" id="signup-password-error">Password must be at least 6 characters</div>
+                        </div>
+                        <button type="submit" class="btn">Sign Up</button>
+                    </form>
+                    
+                    <div class="toggle-form">
+                        <p>Already have an account? <a id="show-login">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page">
+            <div class="welcome-section">
+                <h2>Welcome, <span id="user-name">User</span>!</h2>
+                <p>Monitor your health with our diabetes detection system</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card detection-card" id="detection-card">
+                    <i class="fas fa-stethoscope"></i>
+                    <h3>Diabetes Detection</h3>
+                    <p>Click here to check your diabetes risk level with our advanced detection system</p>
+                    <button class="special-btn pulse">
+                        <i class="fas fa-heartbeat"></i>
+                        Start Detection
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Detection Page -->
+        <div id="detection-page" class="page">
+            <div class="card">
+                <div class="card-header">
+                    <button class="back-button" id="back-to-dashboard-top">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2 class="white-title">Diabetes Risk Assessment</h2>
+                </div>
+                <div class="card-body">
+                    <form id="prediction-form">
+                        <div class="prediction-form">
+                            <div class="section-title">Personal Information</div>
+                            
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" min="1" max="120" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" min="1" step="0.1" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" min="1" step="0.1" required>
+                            </div>
+                            
+                            <div class="section-title">Glucose Levels</div>
+                            
+                            <div class="glucose-section">
+                                <div class="form-group">
+                                    <label for="glucose-fasting">Glucose Level - Before Food (mg/dL)</label>
+                                    <input type="number" id="glucose-fasting" min="1" required>
+                                    <p class="info-text">Example fasting glucose: 100 mg/dL</p>
+                                    
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="glucose-postprandial">Glucose Level - After Food (mg/dL)</label>
+                                    <input type="number" id="glucose-postprandial" min="1" required>
+                                    <p class="info-text">Example after food: 140 mg/dL</p>
+                                    
+                                </div>
+                            </div>
+                            
+                            <div class="section-title">Other Health Parameters</div>
+                            
+                            <div class="form-group">
+                                <label for="bp-systolic">Blood Pressure - Systolic (mmHg)</label>
+                                <input type="number" id="bp-systolic" min="1" required>
+                                <p class="info-text">Example: 120 mmHg</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bp-diastolic">Blood Pressure - Diastolic (mmHg)</label>
+                                <input type="number" id="bp-diastolic" min="1" required>
+                                <p class="info-text">Example: 80 mmHg</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="insulin">Insulin Level (μU/mL)</label>
+                                <input type="number" id="insulin" min="0" step="0.1" required>
+                                <p class="info-text">Example fasting insulin: 20 μU/mL</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="skin-thickness">Skin Thickness (mm)</label>
+                                <input type="number" id="skin-thickness" min="1" required>
+                                <p class="info-text">Triceps skin fold thickness (average: 15-25mm)</p>
+                            </div>
+                            
+                            <div class="form-group full-width" id="pregnancy-field" style="display: none;">
+                                <label for="pregnancies">Number of Pregnancies</label>
+                                <input type="number" id="pregnancies" min="0" value="0">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="special-btn">
+                            <i class="fas fa-heartbeat"></i>
+                            Check Diabetes Level
+                        </button>
+                    </form>
+                    
+                    <div id="result" class="result">
+                        <h3>Your Diabetes Risk Level: 
+                            <span id="risk-level" class="risk-indicator">Normal</span>
+                        </h3>
+                        
+                        <div class="percentage-display" id="percentage-display">0%</div>
+                        
+                        <div class="risk-meter">
+                            <div class="risk-fill" id="risk-fill" style="width: 0%"></div>
+                        </div>
+                        
+                        <div class="risk-labels">
+                            <span>Low Risk</span>
+                            <span>Medium Risk</span>
+                            <span>High Risk</span>
+                        </div>
+                        
+                        <p id="risk-description">Based on your inputs, your diabetes risk appears to be within normal range.</p>
+                        
+                        <button class="download-btn" id="download-report">
+                            <i class="fas fa-download"></i>
+                            Download Report as PDF
+                        </button>
+                        
+                        <div class="tips">
+                            <h4>Personalized Health Tips:</h4>
+                            <ul id="health-tips">
+                                <li>Maintain a balanced diet with plenty of vegetables and whole grains</li>
+                                <li>Engage in regular physical activity</li>
+                                <li>Monitor your blood sugar levels periodically</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn" id="back-to-dashboard">Back to Dashboard</button>
+                            <button class="btn" id="new-test">New Test</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden report container for PDF generation -->
+    <div id="report-container">
+        <div class="report" id="report-content">
+            <div class="watermark">DiaCheck</div>
+            
+            <!-- Page 1: Patient Details and Test Results -->
+            <div class="report-header">
+                <h1>Diabetes Risk Assessment Report</h1>
+                <p>Generated on <span id="report-date"></span></p>
+            </div>
+            
+            <div class="report-section">
+                <h2>Patient Information</h2>
+                <div class="report-row">
+                    <span class="report-label">Patient Name:</span>
+                    <span class="report-value" id="report-patient-name">User</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Age:</span>
+                    <span class="report-value" id="report-age">-</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Gender:</span>
+                    <span class="report-value" id="report-gender">-</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Weight:</span>
+                    <span class="report-value" id="report-weight">-</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Height:</span>
+                    <span class="report-value" id="report-height">-</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">BMI:</span>
+                    <span class="report-value" id="report-bmi">-</span>
+                </div>
+            </div>
+            
+            <div class="report-section">
+                <h2>Test Results</h2>
+                <div class="report-row">
+                    <span class="report-label">Risk Level:</span>
+                    <span class="report-value">
+                        <span id="report-risk-level">-</span>
+                        <span class="risk-badge" id="report-risk-badge">-</span>
+                    </span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Risk Percentage:</span>
+                    <span class="report-value" id="report-risk-percentage">-</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Glucose (Fasting):</span>
+                    <span class="report-value" id="report-glucose-fasting">-</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Glucose (After Food):</span>
+                    <span class="report-value" id="report-glucose-postprandial">-</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Blood Pressure:</span>
+                    <span class="report-value" id="report-bp">-</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Insulin Level:</span>
+                    <span class="report-value" id="report-insulin">-</span>
+                </div>
+                <div class="report-row">
+                    <span class="report-label">Skin Thickness:</span>
+                    <span class="report-value" id="report-skin-thickness">-</span>
+                </div>
+                <div id="report-pregnancies-container" style="display: none;">
+                    <div class="report-row">
+                        <span class="report-label">Pregnancies:</span>
+                        <span class="report-value" id="report-pregnancies">-</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="visual-summary">
+                <h3>Risk Assessment Summary</h3>
+                <div class="summary-box">
+                    <div class="summary-item">
+                        <div class="summary-label">Overall Risk</div>
+                        <div class="summary-value" id="summary-risk-level">-</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Risk Percentage</div>
+                        <div class="summary-value" id="summary-risk-percentage">-</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">BMI Category</div>
+                        <div class="summary-value" id="summary-bmi-category">-</div>
+                    </div>
+                </div>
+                
+                <div class="risk-visual">
+                    <h4>Risk Level Visualization</h4>
+                    <div class="risk-meter">
+                        <div class="risk-fill" id="report-risk-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="risk-labels">
+                        <span>Low Risk</span>
+                        <span>Medium Risk</span>
+                        <span>High Risk</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-section">
+                <h2>Assessment Summary</h2>
+                <p id="report-summary">-</p>
+            </div>
+            
+            <!-- Page Break for Page 2 -->
+            <div class="page-break"></div>
+            
+            <!-- Page 2: Detailed Health Tips and Recommendations -->
+            <div class="report-header">
+                <h1>Health Recommendations</h1>
+                <p>Personalized guidance based on your assessment</p>
+            </div>
+            
+            <div class="report-section">
+                <h2>Understanding Your Results</h2>
+                <p>Your diabetes risk assessment provides valuable insights into your current health status. The following recommendations are tailored specifically to your test results and risk factors.</p>
+                
+                <div class="report-tips">
+                    <h3>Key Health Recommendations</h3>
+                    <ul id="report-tips-list">
+                        <!-- Tips will be populated here -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="report-section">
+                <h2>Nutrition Guidance</h2>
+                <div class="report-tips">
+                    <h3>Dietary Recommendations</h3>
+                    <ul id="report-nutrition-tips">
+                        <li>Focus on whole foods: vegetables, fruits, whole grains, lean proteins</li>
+                        <li>Limit processed foods and sugary beverages</li>
+                        <li>Control portion sizes to maintain healthy weight</li>
+                        <li>Include fiber-rich foods to help control blood sugar</li>
+                        <li>Choose healthy fats from nuts, seeds, and olive oil</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="report-section">
+                <h2>Physical Activity Plan</h2>
+                <div class="report-tips">
+                    <h3>Exercise Recommendations</h3>
+                    <ul id="report-exercise-tips">
+                        <li>Aim for at least 150 minutes of moderate exercise per week</li>
+                        <li>Include both cardio and strength training exercises</li>
+                        <li>Take short walks after meals to help control blood sugar</li>
+                        <li>Find activities you enjoy to maintain consistency</li>
+                        <li>Consult with your doctor before starting new exercise routines</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="report-section">
+                <h2>Monitoring and Follow-up</h2>
+                <div class="report-tips">
+                    <h3>Health Monitoring</h3>
+                    <ul id="report-monitoring-tips">
+                        <li>Schedule regular check-ups with your healthcare provider</li>
+                        <li>Monitor your blood sugar levels as recommended</li>
+                        <li>Keep a health journal to track progress</li>
+                        <li>Be aware of diabetes warning signs</li>
+                        <li>Follow up on any concerning symptoms promptly</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="report-footer">
+                <p>This report is generated by DiaCheck Diabetes Detection System.</p>
+                <p>This report is for informational purposes only and does not constitute medical advice.</p>
+                <p>Please consult with a healthcare professional for proper diagnosis and treatment.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="demo.js"></script>
+</body>
+</html>
